@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 02</title>
+</head>
+
+<body>
+    <h2>Калькулятор объема цилиндра</h2>
+    <p>Формула: V = π * r² * h</p>
+
+    <label for="radius">Радиус цилиндра (r):</label>
+    <input type="number" id="radius" placeholder="Введите радиус"> <br><br>
+
+    <label for="height">Высота цилиндра (h):</label>
+    <input type="number" id="height" placeholder="Введите высоту"> <br><br>
+
+    <button id="calculate-btn">Вычислить объем</button>
+
+    <div id="result"></div>
+
+    <script>
+        let radiusInput = document.querySelector("#radius");
+        let heightInput = document.querySelector("#height");
+        let calculateBtn = document.querySelector("#calculate-btn");
+        let resultDiv = document.querySelector("#result");
+
+        calculateBtn.addEventListener("click", function() {
+            let radius = Number(radiusInput.value);
+            let height = Number(heightInput.value);
+
+            if (radius > 0 && height > 0) {
+                let volume = Math.PI * Math.pow(radius, 2) * height;
+                resultDiv.innerHTML = `<h3>Объем цилиндра: ${volume.toFixed(2)} куб. ед.</h3>`;
+            } else {
+                resultDiv.innerHTML = `<h3 style="color: red;">Пожалуйста, введите корректные значения (больше 0)</h3>`;
+            }
+        });
+    </script>
+</body>
+
+</html>
